@@ -8,18 +8,6 @@ import { Building2, MapPin, Calendar } from 'lucide-react'
 export function ExperienceSection() {
   const experiences = [
     {
-      company: 'McMaster Engineering Society',
-      role: 'Software Developer',
-      location: 'Hamilton, ON',
-      period: 'Sep 2026 – Present',
-      description: [
-        'Developing a full-stack event ticketing platform for the McMaster Engineering Society, powering registration and ticket sales for events including the Iron Ring Ceremony',
-        'Collaborating with a team of student developers in an Agile workflow to design, build, and ship new platform features',
-      ],
-      technologies: ['TypeScript', 'React.js', 'Node.js', 'PostgreSQL', 'REST API Development', 'Agile Methodologies'],
-      color: 'primary',
-    },
-    {
       company: 'Scotiabank',
       role: 'Software Engineer Intern',
       location: 'Toronto, ON',

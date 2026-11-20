@@ -6,7 +6,14 @@ import { SkillsSection } from '@/components/skills-section'
 import { ContactSection } from '@/components/contact-section'
 import { Navigation } from '@/components/navigation'
 
-export default function Home() {
+// TEMP: ?v=a|b|c previews the three Projects layouts. Remove once one is chosen.
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<{ v?: string }>
+}) {
+  const { v } = await searchParams
+  const variant = v === 'b' || v === 'c' ? v : 'a'
   return (
     <main className="relative min-h-screen overflow-hidden">
       {/* Background gradient effects */}
@@ -20,7 +27,7 @@ export default function Home() {
       <HeroSection />
       <AboutSection />
       <ExperienceSection />
-      <ProjectsSection />
+      <ProjectsSection variant={variant} />
       <SkillsSection />
       <ContactSection />
     </main>

@@ -37,3 +37,13 @@ Single-page portfolio built with Next.js App Router. The page is one long scroll
 - **Framer Motion** — scroll-triggered animations on most sections; floating icon animations in the hero
 - **ShadCN/UI** — only `button`, `card`, `badge`, `input`, and `textarea` are actually used, though more are installed
 - `lib/utils.ts` exports `cn()` (clsx + tailwind-merge) for conditional class names
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
