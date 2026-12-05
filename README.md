@@ -1,44 +1,10 @@
-# 🌐 Sanmit Singh — Personal Portfolio
+# sanmitsingh.com
 
-A modern, minimal, and fully responsive developer portfolio built with **Next.js**, **TailwindCSS**, and **ShadCN UI**.  
-Showcases my experience, projects, and work across software engineering, product, and design.
+Personal portfolio for Sanmit Singh. Next.js, Tailwind v4, and a small canvas pool table in the hero where every ball is a project.
 
-Deployed on **Vercel**.
+```bash
+npm install
+npm run dev
+```
 
----
-
-## 🚀 Tech Stack
-
-- **Next.js 14**
-- **React**
-- **TailwindCSS**
-- **ShadCN/UI**
-- **TypeScript**
-- **Vercel Deployment**
-
----
-
-## ✨ Features
-
-- 🔥 Fully responsive, mobile-first design  
-- 🎨 Clean Apple-inspired UI with subtle animations  
-- 🧩 Components built for reusability and scalability  
-- ⚡ Optimized performance using Next.js App Router  
-- 🗂️ Organized project + experience sections  
-- 📨 Contact section linked to email / socials  
-- 🚀 Instant updates on push through Vercel CI/CD  
-
----
-
-## 🔗 Live Site
-
-👉 **https://sanmitsingh.vercel.app**
-
----
-
-## 📬 Contact
-
-Feel free to connect:
-
-- **LinkedIn:** https://www.linkedin.com/in/sanmit-singh/  
-- **Email:** sings246@mcmaster.ca
+All content lives in `lib/content.ts`.
