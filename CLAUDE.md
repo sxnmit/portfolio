@@ -15,25 +15,22 @@ No test suite is configured.
 
 ## Architecture
 
-Single-page portfolio built with Next.js App Router. The page is one long scroll with anchor-linked sections; there is no client-side routing between pages.
+Single-page portfolio built with the Next.js App Router. One long scroll with anchor-linked sections, no client-side routing.
 
-**Entry points:**
-- `app/layout.tsx` — root layout, sets metadata and mounts Vercel Analytics
-- `app/page.tsx` — composes all 6 section components in order
-
-**Sections** (in render order): `hero-section`, `about-section`, `experience-section`, `projects-section`, `skills-section`, `contact-section`. Navigation anchors (`#about`, `#experience`, etc.) map to `id` attributes on these sections.
-
-**All content is hardcoded** as JavaScript object arrays at the top of each section component — there is no CMS, API, or external data source. To update experience, projects, or skills, edit the data arrays directly in the relevant component file.
+- `lib/content.ts` holds all copy and data: site details, projects, roles, about. Edit content here, not in components.
+- `app/page.tsx` is a server component that renders every section (hero, projects, experience, about, contact).
+- `components/pool-table.tsx` is the only client component: a small canvas pool game in the hero. Each ball is a project (`ball` number in `lib/content.ts`). It has its own physics loop and only animates after the visitor shoots.
+- `components/ball.tsx` is the SVG ball used next to project names, and owns the ball colours.
+- `app/opengraph-image.tsx` generates the link preview image.
+- `app/layout.tsx` sets metadata, loads fonts and mounts Vercel Analytics.
 
 ## Styling
 
-- Tailwind v4 (uses `@import "tailwindcss"` syntax, not `@tailwind` directives)
-- Dark mode only — forced via `class="dark"` on `<html>`, no theme switcher
-- Custom utilities defined in `app/globals.css`: `.glass` (frosted glass), `.glow-*` (box-shadow variants), `.gradient-text` (purple-blue-cyan gradient)
-- Colors use the OKL color space; primary is purple, secondary blue, accent cyan
+- Tailwind v4 (`@import "tailwindcss"`), with theme tokens in the `@theme` block of `app/globals.css`.
+- Light theme only. Colours are named after a pool table: `chalk` (page), `ink` (text), `felt` (blue cloth), `rail` (walnut), `one` (yellow accent).
+- Fonts are self-hosted through Fontsource: Bricolage Grotesque (headings, `.display` and `.heading`) and Hanken Grotesk (body).
+- Shared classes in `globals.css`: `.display`, `.heading`, `.link`, `.button`.
 
-## Key Libraries
+## Writing
 
-- **Framer Motion** — scroll-triggered animations on most sections; floating icon animations in the hero
-- **ShadCN/UI** — only `button`, `card`, `badge`, `input`, and `textarea` are actually used, though more are installed
-- `lib/utils.ts` exports `cn()` (clsx + tailwind-merge) for conditional class names
+Copy is first person, plain and short. No em dashes.
