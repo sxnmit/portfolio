@@ -1,16 +1,19 @@
+import type { CSSProperties } from 'react'
 import Image from 'next/image'
-import { Ball } from '@/components/ball'
-import { PoolTable } from '@/components/pool-table'
-import { about, projects, roles, site } from '@/lib/content'
+import { ExperienceTable } from '@/components/experience-table'
+import { about, projects, site } from '@/lib/content'
 
 const nav = [
-  { href: '#projects', label: 'Projects' },
   { href: '#experience', label: 'Experience' },
+  { href: '#projects', label: 'Projects' },
   { href: '#about', label: 'About' },
   { href: '#contact', label: 'Contact' },
 ]
 
 const shell = 'mx-auto w-full max-w-6xl px-5 sm:px-8'
+
+/** Position in the page-load sequence. See `.enter` in globals.css. */
+const order = (i: number) => ({ '--i': i }) as CSSProperties
 
 export default function Home() {
   return (
@@ -23,8 +26,8 @@ export default function Home() {
       </a>
 
       <header className="sticky top-0 z-40 border-b border-line bg-chalk/90 backdrop-blur">
-        <div className={`${shell} flex h-16 items-center justify-between gap-6`}>
-          <a href="#main" className="heading text-xl">
+        <div className={`${shell} flex h-14 items-center justify-between gap-6`}>
+          <a href="#main" className="heading text-lg">
             {site.name}
           </a>
           <nav aria-label="Sections" className="flex items-center gap-6 text-[0.95rem] font-medium">
@@ -33,7 +36,7 @@ export default function Home() {
                 {item.label}
               </a>
             ))}
-            <a href={site.resume} className="button button-solid px-4 py-1.5">
+            <a href={site.resume} className="button button-solid px-4 py-1">
               Resume
             </a>
           </nav>
@@ -41,17 +44,26 @@ export default function Home() {
       </header>
 
       <main id="main">
-        <section className={`${shell} pb-20 pt-10 sm:pt-14`}>
-          <h1 className="display max-w-[19ch] text-[clamp(2.75rem,8vw,6.25rem)]">{site.headline}</h1>
+        <section
+          className={`${shell} grid gap-x-14 gap-y-10 py-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:py-12`}
+        >
+          <div className="lg:pt-4">
+            <h1 className="display enter text-[clamp(3.25rem,7.5vw,6rem)]" style={order(0)}>
+              {site.name}
+            </h1>
+            <p className="heading enter mt-4 max-w-[22ch] text-2xl sm:text-3xl" style={order(1)}>
+              {site.tagline}
+            </p>
+            <p className="enter mt-5 max-w-[46ch] text-lg text-slate" style={order(2)}>
+              {site.intro}
+            </p>
 
-          <div className="mt-8 grid gap-8 md:grid-cols-[minmax(0,34rem)_1fr] md:items-end">
-            <p className="text-xl leading-relaxed text-slate">{site.intro}</p>
-            <div className="md:justify-self-end md:text-right">
-              <p className="flex items-center gap-2 font-semibold md:justify-end">
-                <span className="h-2.5 w-2.5 rounded-full bg-one" aria-hidden="true" />
+            <div className="enter mt-7" style={order(3)}>
+              <p className="flex items-center gap-2 font-semibold">
+                <span className="pulse h-2.5 w-2.5 rounded-full bg-one" aria-hidden="true" />
                 {site.availability}
               </p>
-              <div className="mt-4 flex flex-wrap gap-3 md:justify-end">
+              <div className="mt-4 flex flex-wrap gap-3">
                 <a href={site.resume} className="button button-solid">
                   Download resume
                 </a>
@@ -60,130 +72,84 @@ export default function Home() {
                 </a>
               </div>
             </div>
+
+            <dl className="enter mt-9 flex flex-wrap gap-x-10 gap-y-4 border-t border-line pt-6" style={order(4)}>
+              {about.facts.map((fact) => (
+                <div key={fact.label} className="flex flex-col-reverse">
+                  <dt className="text-[0.95rem] text-slate">{fact.label}</dt>
+                  <dd className="display text-4xl">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
-          <div className="mt-10">
-            <PoolTable />
+          <div id="experience" className="enter" style={order(2)}>
+            <h2 className="sr-only">Experience</h2>
+            <ExperienceTable />
           </div>
         </section>
 
-        <section id="projects" className="border-t border-line">
-          <div className={`${shell} py-20`}>
-            <h2 className="heading text-4xl sm:text-5xl">Things I&apos;ve built</h2>
-            <p className="mt-3 max-w-xl text-slate">
-              Two of these exist because I play pool. The rest scratched other itches.
-            </p>
-
-            <div className="mt-12">
+        <section id="projects" className="border-t border-line bg-paper">
+          <div className={`${shell} py-14`}>
+            <h2 className="heading text-3xl sm:text-4xl">Things I&apos;ve built</h2>
+            <div className="mt-8 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
               {projects.map((p) => (
-                <article
-                  key={p.slug}
-                  id={p.slug}
-                  className="grid gap-x-10 gap-y-4 border-t border-line py-9 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
-                >
-                  <div>
-                    <div className="flex items-center gap-3">
-                      <Ball number={p.ball} size={34} />
-                      <h3 className="heading text-3xl sm:text-4xl">{p.name}</h3>
-                    </div>
-                    <p className="mt-2 text-slate">
-                      {p.what}, {p.year}
+                <article key={p.slug} id={p.slug} className="reveal border-t-2 border-ink pt-4">
+                  <h3 className="heading text-2xl">{p.name}</h3>
+                  <p className="mt-0.5 text-[0.95rem] text-slate">{p.what}</p>
+                  <p className="mt-3 text-[0.98rem] leading-snug">{p.body}</p>
+                  {p.stack.length > 0 && (
+                    <p className="mt-2 text-[0.9rem] text-slate">{p.stack.join(', ')}</p>
+                  )}
+                  {(p.live || p.code) && (
+                    <p className="mt-3 flex gap-5 text-[0.95rem] font-semibold">
+                      {p.live && (
+                        <a className="link" href={p.live} target="_blank" rel="noopener noreferrer">
+                          Live app
+                          <span className="sr-only"> for {p.name}</span>
+                        </a>
+                      )}
+                      {p.code && (
+                        <a className="link" href={p.code} target="_blank" rel="noopener noreferrer">
+                          Code
+                          <span className="sr-only"> for {p.name}</span>
+                        </a>
+                      )}
                     </p>
-                  </div>
-                  <div>
-                    <p className="max-w-[62ch]">{p.body}</p>
-                    {p.stack.length > 0 && (
-                      <p className="mt-3 text-[0.95rem] text-slate">{p.stack.join(', ')}</p>
-                    )}
-                    {(p.live || p.code) && (
-                      <p className="mt-4 flex gap-6 font-semibold">
-                        {p.live && (
-                          <a className="link" href={p.live} target="_blank" rel="noopener noreferrer">
-                            Open the live app
-                            <span className="sr-only"> for {p.name}</span>
-                          </a>
-                        )}
-                        {p.code && (
-                          <a className="link" href={p.code} target="_blank" rel="noopener noreferrer">
-                            Read the code
-                            <span className="sr-only"> for {p.name}</span>
-                          </a>
-                        )}
-                      </p>
-                    )}
-                  </div>
+                  )}
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section id="experience" className="border-t border-line bg-paper">
-          <div className={`${shell} py-20`}>
-            <h2 className="heading text-4xl sm:text-5xl">Where I&apos;ve worked</h2>
-
-            <ol className="mt-12">
-              {roles.map((r) => (
-                <li
-                  key={`${r.company}-${r.from}`}
-                  className="grid gap-x-10 gap-y-3 border-t border-line py-9 md:grid-cols-[minmax(0,3fr)_minmax(0,9fr)]"
-                >
-                  <p className="font-semibold tabular-nums text-slate">
-                    {r.from} to {r.to}
-                    <span className="block font-normal">{r.place}</span>
-                  </p>
-                  <div>
-                    <h3 className="heading text-2xl sm:text-3xl">{r.company}</h3>
-                    <p className="mt-1 font-semibold">{r.role}</p>
-                    <ul className="mt-4 max-w-[68ch] list-disc space-y-2 pl-5 marker:text-felt">
-                      {r.points.map((point) => (
-                        <li key={point}>{point}</li>
-                      ))}
-                    </ul>
-                    <p className="mt-4 text-[0.95rem] text-slate">{r.stack.join(', ')}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
         <section id="about" className="border-t border-line">
-          <div className={`${shell} grid gap-12 py-20 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]`}>
+          <div
+            className={`${shell} grid gap-x-12 gap-y-8 py-14 md:grid-cols-[11rem_minmax(0,1fr)] lg:grid-cols-[11rem_minmax(0,6fr)_minmax(0,5fr)]`}
+          >
             <Image
               src="/my-hero-image.jpg"
               alt="Sanmit Singh, smiling, in a dark blazer"
               width={900}
               height={1200}
-              sizes="(max-width: 768px) 100vw, 380px"
-              className="aspect-[4/5] w-full max-w-sm rounded-2xl object-cover object-[50%_35%]"
+              sizes="176px"
+              className="reveal aspect-[4/5] w-44 rounded-2xl object-cover object-[50%_30%]"
             />
-            <div>
-              <h2 className="heading text-4xl sm:text-5xl">About me</h2>
-              <div className="mt-6 max-w-[62ch] space-y-4 text-lg">
+            <div className="reveal">
+              <h2 className="heading text-3xl sm:text-4xl">About me</h2>
+              <div className="mt-4 max-w-[58ch] space-y-3">
                 {about.paragraphs.map((text) => (
                   <p key={text}>{text}</p>
                 ))}
               </div>
-
-              <dl className="mt-10 flex flex-wrap gap-x-12 gap-y-6">
-                {about.facts.map((fact) => (
-                  <div key={fact.label} className="flex flex-col-reverse">
-                    <dt className="text-slate">{fact.label}</dt>
-                    <dd className="display text-5xl">{fact.value}</dd>
-                  </div>
-                ))}
-              </dl>
-
-              <h3 className="heading mt-12 text-2xl">What I work with</h3>
-              <dl className="mt-4 max-w-[68ch]">
+            </div>
+            <div className="reveal md:col-start-2 lg:col-start-3">
+              <h3 className="heading text-xl">What I work with</h3>
+              <dl className="mt-3">
                 {about.toolkit.map((group) => (
-                  <div
-                    key={group.label}
-                    className="grid gap-x-6 border-t border-line py-3 sm:grid-cols-[10rem_1fr]"
-                  >
-                    <dt className="font-semibold">{group.label}</dt>
-                    <dd className="text-slate">{group.items}</dd>
+                  <div key={group.label} className="border-t border-line py-2.5">
+                    <dt className="text-[0.95rem] font-semibold">{group.label}</dt>
+                    <dd className="text-[0.95rem] text-slate">{group.items}</dd>
                   </div>
                 ))}
               </dl>
@@ -192,51 +158,46 @@ export default function Home() {
         </section>
 
         <section id="contact" className="on-felt bg-felt text-white">
-          <div className={`${shell} py-24`}>
-            <h2 className="display max-w-[16ch] text-[clamp(2.5rem,7vw,5.5rem)]">
-              Hiring for next summer? Let&apos;s talk.
-            </h2>
-            <p className="mt-6 max-w-xl text-lg text-white/85">
-              {site.availability}. Email is the fastest way to reach me. I&apos;m based in{' '}
-              {site.location.replace(', ON', '')}.
-            </p>
-            <a
-              href={`mailto:${site.email}`}
-              className="heading mt-8 inline-block break-all text-2xl underline decoration-one decoration-[3px] underline-offset-8 hover:decoration-white sm:text-4xl"
-            >
-              {site.email}
-            </a>
-            <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 font-semibold">
-              <li>
-                <a className="underline underline-offset-4 hover:decoration-one" href={site.linkedin} target="_blank" rel="noopener noreferrer">
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <a className="underline underline-offset-4 hover:decoration-one" href={site.github} target="_blank" rel="noopener noreferrer">
-                  GitHub
-                </a>
-              </li>
-              <li>
-                <a className="underline underline-offset-4 hover:decoration-one" href={site.resume}>
-                  Resume (PDF)
-                </a>
-              </li>
-            </ul>
+          <div className={`${shell} grid gap-8 py-14 md:grid-cols-2 md:items-end`}>
+            <div>
+              <h2 className="display text-[clamp(2.25rem,5vw,3.75rem)]">
+                Hiring for next summer? Let&apos;s talk.
+              </h2>
+              <p className="mt-4 max-w-md text-white/85">
+                {site.availability}. Email is the fastest way to reach me.
+              </p>
+            </div>
+            <div className="md:justify-self-end md:text-right">
+              <a
+                href={`mailto:${site.email}`}
+                className="heading inline-block break-all text-2xl underline decoration-one decoration-[3px] underline-offset-8 hover:decoration-white sm:text-3xl"
+              >
+                {site.email}
+              </a>
+              <ul className="mt-6 flex flex-wrap gap-x-7 gap-y-2 font-semibold md:justify-end">
+                <li>
+                  <a className="underline underline-offset-4 hover:decoration-one" href={site.linkedin} target="_blank" rel="noopener noreferrer">
+                    LinkedIn
+                  </a>
+                </li>
+                <li>
+                  <a className="underline underline-offset-4 hover:decoration-one" href={site.github} target="_blank" rel="noopener noreferrer">
+                    GitHub
+                  </a>
+                </li>
+                <li>
+                  <a className="underline underline-offset-4 hover:decoration-one" href={site.resume}>
+                    Resume (PDF)
+                  </a>
+                </li>
+              </ul>
+              <p className="mt-6 text-[0.9rem] text-white/70">
+                © {new Date().getFullYear()} {site.name}, {site.location}
+              </p>
+            </div>
           </div>
         </section>
       </main>
-
-      <footer className="bg-felt-deep text-white/80">
-        <div className={`${shell} flex flex-wrap justify-between gap-3 py-6 text-[0.95rem]`}>
-          <p>© {new Date().getFullYear()} Sanmit Singh</p>
-          <p>
-            <a className="underline underline-offset-4" href="#main">
-              Back to the table
-            </a>
-          </p>
-        </div>
-      </footer>
     </>
   )
 }

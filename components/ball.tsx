@@ -7,15 +7,18 @@ export const ballColors: Record<number, string> = {
   6: '#1f7a4c',
 }
 
-/** A small pool ball, used wherever a project is named. */
+/** A small pool ball, used wherever a role is named. */
 export function Ball({
   number,
   size = 28,
   sunk = false,
+  onDark = false,
 }: {
   number: number
   size?: number
   sunk?: boolean
+  /** Set when the ball sits on a dark background. */
+  onDark?: boolean
 }) {
   const color = ballColors[number]
   return (
@@ -42,7 +45,7 @@ export function Ball({
         dominantBaseline="central"
         fontSize="9"
         fontWeight="700"
-        fill={sunk ? color : '#12233d'}
+        fill={sunk ? (onDark ? '#fff' : color) : '#12233d'}
       >
         {number}
       </text>

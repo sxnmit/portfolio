@@ -5,7 +5,7 @@ export const alt = site.title
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
-const balls = ['#f4b41a', '#1e4fa3', '#d2362b', '#5b3a99', '#ee7a22', '#1f7a4c']
+const balls = ['#f4b41a', '#1e4fa3', '#d2362b', '#5b3a99', '#ee7a22']
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -23,18 +23,11 @@ export default function OpengraphImage() {
           color: '#fff',
         }}
       >
-        <div style={{ display: 'flex', fontSize: 34, fontWeight: 600 }}>{site.name}</div>
-        <div
-          style={{
-            display: 'flex',
-            fontSize: 96,
-            fontWeight: 800,
-            lineHeight: 1,
-            letterSpacing: -3,
-            maxWidth: 900,
-          }}
-        >
-          {site.headline}
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          <div style={{ display: 'flex', fontSize: 124, fontWeight: 800, lineHeight: 1, letterSpacing: -4 }}>
+            {site.name}
+          </div>
+          <div style={{ display: 'flex', fontSize: 42, marginTop: 24, maxWidth: 900 }}>{site.tagline}</div>
         </div>
         <div style={{ display: 'flex', gap: 14 }}>
           {balls.map((color) => (
