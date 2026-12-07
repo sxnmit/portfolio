@@ -103,6 +103,20 @@ export type Role = {
 export const roles: Role[] = [
   {
     ball: 1,
+    short: 'Scotiabank (SWE)',
+    company: 'Scotiabank',
+    role: 'Software Engineer Intern',
+    place: 'Toronto, ON',
+    from: 'May 2026',
+    to: 'Sep 2026',
+    points: [
+      'Built a new onboarding experience for a client-facing platform with millions of users, as the only intern on the initiative.',
+      'Led a six-person intern team building agentic workflows and RAG pipelines in LangGraph to speed up architecture work for internal engineering teams.',
+    ],
+    stack: ['TypeScript', 'Python', 'React', 'LangGraph', 'Docker', 'SQL'],
+  },
+  {
+    ball: 2,
     short: 'MES',
     company: 'McMaster Engineering Society',
     role: 'Software Developer',
@@ -116,22 +130,8 @@ export const roles: Role[] = [
     stack: ['TypeScript', 'React', 'Node.js', 'PostgreSQL'],
   },
   {
-    ball: 2,
-    short: 'Scotiabank, SWE',
-    company: 'Scotiabank',
-    role: 'Software Engineer Intern',
-    place: 'Toronto, ON',
-    from: 'May 2026',
-    to: 'Sep 2026',
-    points: [
-      'Built a new onboarding experience for a client-facing platform with millions of users, as the only intern on the initiative.',
-      'Led a six-person intern team building agentic workflows and RAG pipelines in LangGraph to speed up architecture work for internal engineering teams.',
-    ],
-    stack: ['TypeScript', 'Python', 'React', 'LangGraph', 'Docker', 'SQL'],
-  },
-  {
     ball: 3,
-    short: 'Scotiabank, PM',
+    short: 'Scotiabank (PM)',
     company: 'Scotiabank',
     role: 'Product Management Intern',
     place: 'Toronto, ON',
