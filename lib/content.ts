@@ -8,7 +8,7 @@ export const site = {
     'AI engineer who has also worked as a product manager and a business analyst. Interned at Scotiabank, Tetra Tech and InsightAI. Honours Computer Science at McMaster, graduating 2028.',
   tagline: 'AI Engineer. Product Manager. Business Analyst.',
   intro:
-    "At Scotiabank I led a six-person team building a generative AI tool, after a term there as a product manager. At Tetra Tech I was the engineer and the business analyst on the same project. I'm in Honours Computer Science at McMaster.",
+    'As an engineer, I build agentic AI systems at Scotiabank. As a PM, I reworked its two-step verification flows. As a BA, I turned 10,000+ client comments into a dashboard at Tetra Tech.',
   availability: 'Open to 4-month co-ops starting May 2027',
   email: 'sings246@mcmaster.ca',
   location: 'Toronto, ON',
