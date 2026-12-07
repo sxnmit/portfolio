@@ -1,8 +1,8 @@
-/** The site mark: a yellow pool ball with an S on its spot. Also in app/icon.svg. */
+/** The site mark: a felt-blue pool ball with an S on its spot. Also in app/icon.svg. */
 export function Logo({ size = 26 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" className="shrink-0">
-      <circle cx="32" cy="32" r="32" fill="#f4b41a" />
+      <circle cx="32" cy="32" r="32" fill="#1d6fb8" />
       <circle cx="32" cy="32" r="20" fill="#fff" />
       <path
         transform="translate(32 32) scale(0.03937 -0.03937) translate(-270.94 -328.92)"
