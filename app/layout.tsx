@@ -1,29 +1,30 @@
-import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
 import { Analytics } from '@vercel/analytics/next'
+import '@fontsource-variable/bricolage-grotesque/wdth.css'
+import '@fontsource-variable/hanken-grotesk'
 import './globals.css'
-
-const inter = Inter({ subsets: ["latin"] });
-
-const title = 'Sanmit Singh — Software Engineer and Product Manager'
-const description =
-  '4th-year Computer Science student at McMaster University with hands-on industry experience in automation, data workflows, full-stack development, and AI-powered systems.'
+import { site } from '@/lib/content'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://sanmitsingh.vercel.app'),
-  title,
-  description,
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
   openGraph: {
-    title,
-    description,
+    title: site.title,
+    description: site.description,
     type: 'website',
-    siteName: 'Sanmit Singh',
+    siteName: site.name,
+    url: site.url,
   },
   twitter: {
     card: 'summary_large_image',
-    title,
-    description,
+    title: site.title,
+    description: site.description,
   },
+}
+
+export const viewport: Viewport = {
+  themeColor: '#eef2f5',
 }
 
 export default function RootLayout({
@@ -32,8 +33,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
-      <body className={`${inter.className} antialiased`} suppressHydrationWarning>
+    <html lang="en">
+      <body>
         {children}
         <Analytics />
       </body>
