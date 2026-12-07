@@ -36,6 +36,7 @@ export const projects: Project[] = [
     year: '2026',
     body: "Built after watching a friend run a tournament off paper and a group chat. Two organizers have run events on it, with more than $500 in prizes.",
     stack: ['Next.js', 'React', 'TypeScript', 'Supabase'],
+    live: 'https://runout-mocha.vercel.app',
   },
   {
     slug: 'chalk',

@@ -402,8 +402,10 @@ export function ExperienceTable() {
         style={{ aspectRatio: `${W + RAIL * 2} / ${H + RAIL * 2}` }}
       />
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[0.9rem]">
-        <p aria-live="polite" className="text-slate">
+      {/* The note sits on its own line with a fixed height, so the buttons
+          stay put whatever it says. */}
+      <div className="mt-3 text-[0.9rem]">
+        <p aria-live="polite" className="min-h-[3em] leading-[1.5] text-slate sm:min-h-[1.5em]">
           {cleared
             ? 'Table cleared. That is all five.'
             : note === 'sunk' && lastSunk
@@ -412,16 +414,16 @@ export function ExperienceTable() {
                 ? 'Scratch. The cue ball is back on its spot.'
                 : 'Click the table to shoot. Each ball is a place I have worked.'}
         </p>
-        <div className="flex gap-2">
-          {!cleared && (
-            <button
-              type="button"
-              className="button button-plain cursor-pointer px-3 py-1"
-              onClick={() => engineRef.current?.shootAt(next)}
-            >
-              Shoot at the {next}
-            </button>
-          )}
+        <div className="mt-2 flex gap-2">
+          {/* Hidden, not removed, once the table is clear, so Rack again does not jump. */}
+          <button
+            type="button"
+            disabled={cleared}
+            className={`button button-plain cursor-pointer px-3 py-1 tabular-nums ${cleared ? 'invisible' : ''}`}
+            onClick={() => engineRef.current?.shootAt(next)}
+          >
+            Shoot at the {next ?? 1}
+          </button>
           <button
             type="button"
             className="button button-plain cursor-pointer px-3 py-1"
