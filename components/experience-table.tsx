@@ -415,14 +415,14 @@ export function ExperienceTable() {
                 : 'Click the table to shoot. Each ball is a place I have worked.'}
         </p>
         <div className="mt-2 flex gap-2">
-          {/* Hidden, not removed, once the table is clear, so Rack again does not jump. */}
+          {/* Greyed out, not removed, once the table is clear, so nothing jumps. */}
           <button
             type="button"
             disabled={cleared}
-            className={`button button-plain cursor-pointer px-3 py-1 tabular-nums ${cleared ? 'invisible' : ''}`}
+            className="button button-plain min-w-[8.5rem] cursor-pointer px-3 py-1 tabular-nums disabled:pointer-events-none disabled:opacity-35"
             onClick={() => engineRef.current?.shootAt(next)}
           >
-            Shoot at the {next ?? 1}
+            {cleared ? 'Shoot' : `Shoot at the ${next}`}
           </button>
           <button
             type="button"
