@@ -35,7 +35,7 @@ export const projects: Project[] = [
     what: 'Tournament software for pool',
     year: '2026',
     body: "Built after watching a friend run a tournament off paper and a group chat. Two organizers have run events on it, with more than $500 in prizes.",
-    stack: [],
+    stack: ['Next.js', 'React', 'TypeScript', 'Supabase'],
   },
   {
     slug: 'chalk',

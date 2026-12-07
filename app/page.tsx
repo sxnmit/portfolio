@@ -36,7 +36,7 @@ export default function Home() {
                 {item.label}
               </a>
             ))}
-            <a href={site.resume} className="button button-solid px-4 py-1">
+            <a href={site.resume} target="_blank" rel="noopener noreferrer" className="button button-solid px-4 py-1">
               Resume
             </a>
           </nav>
@@ -64,8 +64,8 @@ export default function Home() {
                 {site.availability}
               </p>
               <div className="mt-4 flex flex-wrap gap-3">
-                <a href={site.resume} className="button button-solid">
-                  Download resume
+                <a href={site.resume} target="_blank" rel="noopener noreferrer" className="button button-solid">
+                  View resume
                 </a>
                 <a href={`mailto:${site.email}`} className="button button-plain">
                   Email me
@@ -186,8 +186,8 @@ export default function Home() {
                   </a>
                 </li>
                 <li>
-                  <a className="underline underline-offset-4 hover:decoration-one" href={site.resume}>
-                    Resume (PDF)
+                  <a className="underline underline-offset-4 hover:decoration-one" href={site.resume} target="_blank" rel="noopener noreferrer">
+                    Resume
                   </a>
                 </li>
               </ul>
