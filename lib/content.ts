@@ -6,7 +6,7 @@ export const site = {
   title: 'Sunny Singh, AI engineer',
   description:
     'AI engineer who has also worked as a product manager and a business analyst. Interned at Scotiabank, Tetra Tech and InsightAI. Honours Computer Science at McMaster, graduating 2028.',
-  tagline: "AI engineer who's also been the PM and the BA.",
+  tagline: 'AI Engineer. Product Manager. Business Analyst.',
   intro:
     "At Scotiabank I led a six-person team building a generative AI tool, after a term there as a product manager. At Tetra Tech I was the engineer and the business analyst on the same project. I'm in Honours Computer Science at McMaster.",
   availability: 'Open to 4-month co-ops starting May 2027',
