@@ -37,6 +37,7 @@ export const projects: Project[] = [
     body: "A local-first PWA that has run two real pool tournaments from a phone: seeded draws, automatic table calls, payouts and a realtime public live view. Covered by 55+ unit and Playwright tests in CI.",
     stack: ['Next.js', 'React', 'TypeScript', 'Supabase'],
     live: 'https://runout-mocha.vercel.app',
+    code: 'https://github.com/sxnmit/runout',
   },
   {
     slug: 'nexus',
