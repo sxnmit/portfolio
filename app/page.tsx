@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import Image from 'next/image'
 import { ExperienceTable } from '@/components/experience-table'
+import { Logo } from '@/components/logo'
 import { about, projects, site } from '@/lib/content'
 
 const nav = [
@@ -27,7 +28,8 @@ export default function Home() {
 
       <header className="sticky top-0 z-40 border-b border-line bg-chalk/90 backdrop-blur">
         <div className={`${shell} flex h-14 items-center justify-between gap-6`}>
-          <a href="#main" className="heading text-lg">
+          <a href="#main" className="heading flex items-center gap-2.5 text-lg">
+            <Logo />
             {site.name}
           </a>
           <nav aria-label="Sections" className="flex items-center gap-6 text-[0.95rem] font-medium">
