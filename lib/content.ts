@@ -1,14 +1,14 @@
 // Everything the site says lives in this file. Edit here, not in the components.
 
 export const site = {
-  name: 'Sanmit Singh',
+  name: 'Sunny Singh',
   url: 'https://sanmitsingh.com',
-  title: 'Sanmit Singh, software engineer',
+  title: 'Sunny Singh, AI engineer',
   description:
-    'Computer science student at McMaster who has interned at Scotiabank as an engineer and a product manager, and builds software for pool halls and tournaments on the side.',
-  tagline: 'Software engineer, studying computer science at McMaster.',
+    'AI engineer who has also worked as a product manager and a business analyst. Interned at Scotiabank, Tetra Tech and InsightAI. Honours Computer Science at McMaster, graduating 2028.',
+  tagline: "AI engineer who's also been the PM and the BA.",
   intro:
-    "I've interned at Scotiabank as both an engineer and a product manager, and at Tetra Tech and InsightAI before that. On my own time I build tools for the pool scene I play in.",
+    "At Scotiabank I led a six-person team building a generative AI tool, after a term there as a product manager. At Tetra Tech I was the engineer and the business analyst on the same project. I'm in Honours Computer Science at McMaster.",
   availability: 'Open to 4-month co-ops starting May 2027',
   email: 'sings246@mcmaster.ca',
   location: 'Toronto, ON',
@@ -34,16 +34,25 @@ export const projects: Project[] = [
     name: 'Runout',
     what: 'Tournament software for pool',
     year: '2026',
-    body: "Built after watching a friend run a tournament off paper and a group chat. Two organizers have run events on it, with more than $500 in prizes.",
+    body: "A local-first PWA that has run two real pool tournaments from a phone: seeded draws, automatic table calls, payouts and a realtime public live view. Covered by 55+ unit and Playwright tests in CI.",
     stack: ['Next.js', 'React', 'TypeScript', 'Supabase'],
     live: 'https://runout-mocha.vercel.app',
+  },
+  {
+    slug: 'nexus',
+    name: 'Nexus',
+    what: 'An agent that grades itself',
+    year: '2026',
+    body: "A Telegram assistant that manages my Todoist tasks through a LangGraph agent on the Claude API. A nightly LLM judge grades its replies, and a weekly reviewer proposes fixes for me to approve.",
+    stack: ['Python', 'LangGraph', 'Claude API', 'SQLite', 'Docker'],
+    code: 'https://github.com/sxnmit/nexus',
   },
   {
     slug: 'chalk',
     name: 'Chalk',
     what: 'Pool hall management SaaS',
     year: '2026',
-    body: "A multi-tenant app for running a pool hall: live table timers, automatic revenue and an owner dashboard. In front of a pilot customer within a week.",
+    body: "A multi-tenant app for running a pool hall: live table timers, automatic revenue and an owner dashboard with peak-hour breakdowns. Built tablet-first for use on the floor.",
     stack: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL'],
     live: 'https://chalk-psi.vercel.app',
     code: 'https://github.com/sxnmit/chalk',
@@ -57,15 +66,6 @@ export const projects: Project[] = [
     stack: ['React Three Fiber', 'Rapier', 'Zustand', 'TypeScript'],
     live: 'https://escape-room-portfolio.vercel.app',
     code: 'https://github.com/sxnmit/escape-room-portfolio',
-  },
-  {
-    slug: 'nexus',
-    name: 'Nexus',
-    what: 'An assistant that grades itself',
-    year: '2026',
-    body: "A Telegram assistant for my Todoist tasks. Every night it reviews its own replies and revises its logic.",
-    stack: ['Python', 'LangGraph', 'FastAPI', 'Todoist API'],
-    code: 'https://github.com/sxnmit/nexus',
   },
   {
     slug: 'signal',
@@ -104,17 +104,17 @@ export type Role = {
 export const roles: Role[] = [
   {
     ball: 1,
-    short: 'Scotiabank (SWE)',
+    short: 'Scotiabank (AI)',
     company: 'Scotiabank',
-    role: 'Software Engineer Intern',
+    role: 'AI Engineer Intern, Global Wealth Engineering',
     place: 'Toronto, ON',
     from: 'May 2026',
-    to: 'Sep 2026',
+    to: 'Now',
     points: [
-      'Built a new onboarding experience for a client-facing platform with millions of users, as the only intern on the initiative.',
-      'Led a six-person intern team building agentic workflows and RAG pipelines in LangGraph to speed up architecture work for internal engineering teams.',
+      'Led a six-person intern team building a generative AI tool on Azure AI Foundry and LangGraph: agentic workflows and a RAG pipeline that automate architecture work for internal engineering teams.',
+      'Building the redesigned client onboarding for Scotia iTrade, an investing platform with millions of users, as the only intern on the initiative. It speeds up sign-up by an estimated 50%.',
     ],
-    stack: ['TypeScript', 'Python', 'React', 'LangGraph', 'Docker', 'SQL'],
+    stack: ['Python', 'TypeScript', 'React', 'FastAPI', 'LangGraph', 'Azure OpenAI', 'pgvector', 'Docker'],
   },
   {
     ball: 2,
@@ -126,7 +126,7 @@ export const roles: Role[] = [
     to: 'Now',
     points: [
       "Building the society's event ticketing platform, which handles registration and ticket sales for events including the Iron Ring Ceremony.",
-      'Working with a team of student developers in an Agile workflow to design and ship new features.',
+      'Shipping features end to end on an Agile student dev team, from REST API design through frontend and database changes.',
     ],
     stack: ['TypeScript', 'React', 'Node.js', 'PostgreSQL'],
   },
@@ -139,10 +139,10 @@ export const roles: Role[] = [
     from: 'Jan 2026',
     to: 'Apr 2026',
     points: [
-      'Led UX improvements across two-step verification flows, cutting friction without loosening security or compliance.',
+      'Led UX improvements across two-step verification flows, using funnel analysis to cut friction without loosening security or compliance.',
       'Worked with Design, Engineering, Risk and Compliance to turn user pain points into changes that fit legacy system constraints.',
     ],
-    stack: ['UX strategy', 'Funnel analysis', 'Stakeholder work'],
+    stack: ['UX strategy', 'Funnel analysis', 'Data analytics', 'Stakeholder communication'],
   },
   {
     ball: 4,
@@ -176,7 +176,7 @@ export const roles: Role[] = [
 
 export const about = {
   paragraphs: [
-    "I'm in my fourth year of Honours Computer Science at McMaster, graduating in April 2028. Across five roles I've been the engineer, the product manager and the business analyst, so I'm comfortable owning a problem from the first user conversation to the shipped feature.",
+    "I'm in my fourth year of Honours Computer Science at McMaster, graduating in April 2028. Across five roles I've been the engineer, the product manager and the business analyst. That means I can take a problem from the first stakeholder conversation, through the requirements, to the shipped feature.",
     "Away from work I play pool, mostly in local tournaments. That's where Chalk and Runout came from.",
   ],
   facts: [
@@ -186,16 +186,16 @@ export const about = {
   ],
   toolkit: [
     {
-      label: 'Every day',
-      items: 'TypeScript, React, Next.js, Node.js, Python, C#, SQL, PostgreSQL',
-    },
-    {
       label: 'AI and agents',
-      items: 'LangGraph, LangChain, RAG pipelines, Anthropic and OpenAI APIs',
+      items: 'LangGraph, LangChain, RAG pipelines, LLM evaluation, pgvector, Azure OpenAI, Anthropic and OpenAI APIs',
     },
     {
-      label: 'Also shipped with',
-      items: 'Docker, Supabase, FastAPI, Django, Storybook, Power BI',
+      label: 'Engineering',
+      items: 'Python, TypeScript, React, Next.js, Node.js, FastAPI, C#, SQL, PostgreSQL, Docker, CI/CD',
+    },
+    {
+      label: 'Product and analysis',
+      items: 'Funnel analysis, requirements, Jira sprint planning, stakeholder communication, Power BI',
     },
   ],
 }

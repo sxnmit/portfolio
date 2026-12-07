@@ -129,7 +129,7 @@ export default function Home() {
           >
             <Image
               src="/my-hero-image.jpg"
-              alt="Sanmit Singh, smiling, in a dark blazer"
+              alt="Sunny Singh, smiling, in a dark blazer"
               width={900}
               height={1200}
               sizes="176px"
