@@ -22,7 +22,7 @@ Single-page portfolio built with the Next.js App Router. One long scroll with an
 - `components/experience-table.tsx` is the only client component: a small canvas pool game where each ball is a role (`ball` number in `lib/content.ts`), plus the role tabs and the panel for the selected role. Sinking a ball selects that role.
 - `components/ball.tsx` is the SVG ball used on the role tabs, and owns the ball colours.
 - `components/logo.tsx` is the site mark (a felt-blue pool ball with an S). The same drawing is the favicon in `app/icon.svg`, with `app/apple-icon.png` for phones.
-- `app/opengraph-image.tsx` generates the link preview image.
+- `app/opengraph-image.png` is the link preview image shown by LinkedIn, iMessage and others (1200 by 630, with alt text in `opengraph-image.alt.txt`). It is a static file, so re-export it if the name or titles change.
 - `app/layout.tsx` sets metadata, loads fonts and mounts Vercel Analytics.
 
 ## Styling

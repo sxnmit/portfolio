@@ -8,7 +8,7 @@ export const site = {
     'AI engineer who has also worked as a product manager and a business analyst. Interned at Scotiabank, Tetra Tech and InsightAI. Honours Computer Science at McMaster, graduating 2028.',
   tagline: 'AI Engineer. Product Manager. Business Analyst.',
   intro:
-    'As an engineer, I build agentic AI systems at Scotiabank. As a PM, I reworked its two-step verification flows. As a BA, I turned 10,000+ client comments into a dashboard at Tetra Tech.',
+    'As an engineer, I build agentic AI systems at Scotiabank. As a PM, I reworked its two-step verification flows. As a BA, I gathered requirements from project managers and stakeholders at Tetra Tech and turned business needs into technical deliverables.',
   availability: 'Open to 4-month co-ops starting May 2027',
   email: 'sings246@mcmaster.ca',
   location: 'Toronto, ON',
@@ -34,7 +34,7 @@ export const projects: Project[] = [
     name: 'Runout',
     what: 'Tournament software for pool',
     year: '2026',
-    body: "A local-first PWA that has run two real pool tournaments from a phone: seeded draws, automatic table calls, payouts and a realtime public live view. Covered by 55+ unit and Playwright tests in CI.",
+    body: "A local-first PWA that has run two real pool tournaments from a phone: seeded draws, automatic table calls, payouts and a realtime public live view. The rules engine is checked against 300 simulated tournaments in CI.",
     stack: ['Next.js', 'React', 'TypeScript', 'Supabase'],
     live: 'https://runout-mocha.vercel.app',
     code: 'https://github.com/sxnmit/runout',
