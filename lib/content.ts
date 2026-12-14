@@ -34,7 +34,7 @@ export const projects: Project[] = [
     name: 'Runout',
     what: 'One app for pool halls and players',
     year: '2026',
-    body: "Still being built. Venues get tournaments, leagues, rankings, a POS, memberships and staff tools in one place. Players get a way to find a game, manage memberships and practice with drills, with computer vision stroke analysis later. The tournament side is already live and has run local events with $500+ in prizes.",
+    body: "Still being built. Venues get tournaments, leagues, rankings, a POS, memberships and staff tools in one place. Players get a way to find a game, manage memberships and practice with drills, with computer vision stroke analysis later. The tournament side is already live and has run local events with $1000+ in prizes.",
     stack: ['Next.js', 'TypeScript', 'Supabase', 'Expo', 'Turborepo'],
     live: 'https://runout-mocha.vercel.app',
     code: 'https://github.com/sxnmit/runout',
