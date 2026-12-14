@@ -32,10 +32,10 @@ export const projects: Project[] = [
   {
     slug: 'runout',
     name: 'Runout',
-    what: 'Tournament software for pool',
+    what: 'One app for pool halls and players',
     year: '2026',
-    body: "A local-first PWA that has run two real pool tournaments from a phone: seeded draws, automatic table calls, payouts and a realtime public live view. The rules engine is checked against 300 simulated tournaments in CI.",
-    stack: ['Next.js', 'React', 'TypeScript', 'Supabase'],
+    body: "Still being built. Venues get tournaments, leagues, rankings, a POS, memberships and staff tools in one place. Players get a way to find a game, manage memberships and practice with drills, with computer vision stroke analysis later. The tournament side is already live and has run local events with $1000+ in prizes.",
+    stack: ['Next.js', 'TypeScript', 'Supabase', 'Expo', 'Turborepo'],
     live: 'https://runout-mocha.vercel.app',
     code: 'https://github.com/sxnmit/runout',
   },
