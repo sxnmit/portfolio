@@ -119,20 +119,6 @@ export const roles: Role[] = [
   },
   {
     ball: 2,
-    short: 'MES',
-    company: 'McMaster Engineering Society',
-    role: 'Software Developer',
-    place: 'Hamilton, ON',
-    from: 'Sep 2026',
-    to: 'Now',
-    points: [
-      "Building the society's event ticketing platform, which handles registration and ticket sales for events including the Iron Ring Ceremony.",
-      'Shipping features end to end on an Agile student dev team, from REST API design through frontend and database changes.',
-    ],
-    stack: ['TypeScript', 'React', 'Node.js', 'PostgreSQL'],
-  },
-  {
-    ball: 3,
     short: 'Scotiabank (PM)',
     company: 'Scotiabank',
     role: 'Product Management Intern',
@@ -144,6 +130,20 @@ export const roles: Role[] = [
       'Worked with Design, Engineering, Risk and Compliance to turn user pain points into changes that fit legacy system constraints.',
     ],
     stack: ['UX strategy', 'Funnel analysis', 'Data analytics', 'Stakeholder communication'],
+  },
+  {
+    ball: 3,
+    short: 'MES',
+    company: 'McMaster Engineering Society',
+    role: 'Software Developer',
+    place: 'Hamilton, ON',
+    from: 'Sep 2026',
+    to: 'Now',
+    points: [
+      "Building the society's event ticketing platform, which handles registration and ticket sales for events including the Iron Ring Ceremony.",
+      'Shipping features end to end on an Agile student dev team, from REST API design through frontend and database changes.',
+    ],
+    stack: ['TypeScript', 'React', 'Node.js', 'PostgreSQL'],
   },
   {
     ball: 4,
