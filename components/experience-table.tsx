@@ -136,7 +136,7 @@ export function ExperienceTable() {
         // During the rack-up, balls pop in one after another.
         const grow =
           introAt === null ? 1 : easeOutBack(clamp01((now - introAt - b.n * 110) / 420))
-        if (now < (introAt ?? 0) + b.n * 110) continue
+        if (introAt !== null && now < introAt + b.n * 110) continue
         const r = R * grow
         ctx.fillStyle = 'rgba(8,20,40,0.28)'
         ctx.beginPath()
