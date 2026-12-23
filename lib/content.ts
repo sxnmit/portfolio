@@ -5,10 +5,10 @@ export const site = {
   url: 'https://sanmitsingh.com',
   title: 'Sunny Singh, AI engineer',
   description:
-    'AI engineer who has also worked as a product manager and a business analyst. Interned at Scotiabank, Tetra Tech and InsightAI. Honours Computer Science at McMaster, graduating 2028.',
+    'AI engineer who has also worked as a product manager and a business analyst. Joining Presto as an AI engineering intern in January 2027, after internships at Scotiabank, Tetra Tech and InsightAI. Honours Computer Science at McMaster, graduating 2028.',
   tagline: 'AI Engineer. Product Manager. Business Analyst.',
   intro:
-    'As an engineer, I build agentic AI systems at Scotiabank. As a PM, I reworked its two-step verification flows. As a BA, I gathered requirements from project managers and stakeholders at Tetra Tech and turned business needs into technical deliverables.',
+    "As an engineer, I built agentic AI systems at Scotiabank, and in January I'm joining Presto to work on voice AI. As a PM, I reworked Scotiabank's two-step verification flows. As a BA, I gathered requirements from project managers and stakeholders at Tetra Tech and turned business needs into technical deliverables.",
   availability: 'Open to 4-month co-ops starting May 2027',
   email: 'sings246@mcmaster.ca',
   location: 'Toronto, ON',
@@ -90,14 +90,16 @@ export const projects: Project[] = [
 
 export type Role = {
   /** Pool ball number on the table. Also decides the ball colour. */
-  ball: 1 | 2 | 3 | 4 | 5
+  ball: 1 | 2 | 3 | 4 | 5 | 6
   /** Short label for the tab under the table. */
   short: string
   company: string
   role: string
-  place: string
+  /** Left out for a role that hasn't started, where it isn't settled yet. */
+  place?: string
   from: string
-  to: string
+  /** Left out for a role that hasn't started. The panel then reads "Starting <from>". */
+  to?: string
   points: string[]
   stack: string[]
 }
@@ -105,20 +107,31 @@ export type Role = {
 export const roles: Role[] = [
   {
     ball: 1,
+    short: 'Presto',
+    company: 'Presto',
+    role: 'AI Engineering Intern',
+    from: 'Jan 2027',
+    points: [
+      'Joining the team building the voice AI that takes real-time drive-thru orders for major restaurant brands.',
+    ],
+    stack: [],
+  },
+  {
+    ball: 2,
     short: 'Scotiabank (AI)',
     company: 'Scotiabank',
     role: 'AI Engineer Intern, Global Wealth Engineering',
     place: 'Toronto, ON',
     from: 'May 2026',
-    to: 'Now',
+    to: 'Dec 2026',
     points: [
       'Led a six-person intern team building a generative AI tool on Azure AI Foundry and LangGraph: agentic workflows and a RAG pipeline that automate architecture work for internal engineering teams.',
-      'Building the redesigned client onboarding for Scotia iTrade, an investing platform with millions of users, as the only intern on the initiative. It speeds up sign-up by an estimated 50%.',
+      "Built the redesigned client onboarding for Scotia iTrade, an investing platform with millions of users, as the only intern on the initiative. It's estimated to speed up sign-up by 50%.",
     ],
     stack: ['Python', 'TypeScript', 'React', 'FastAPI', 'LangGraph', 'Azure OpenAI', 'pgvector', 'Docker'],
   },
   {
-    ball: 2,
+    ball: 3,
     short: 'Scotiabank (PM)',
     company: 'Scotiabank',
     role: 'Product Management Intern',
@@ -132,7 +145,7 @@ export const roles: Role[] = [
     stack: ['UX strategy', 'Funnel analysis', 'Data analytics', 'Stakeholder communication'],
   },
   {
-    ball: 3,
+    ball: 4,
     short: 'MES',
     company: 'McMaster Engineering Society',
     role: 'Software Developer',
@@ -146,7 +159,7 @@ export const roles: Role[] = [
     stack: ['TypeScript', 'React', 'Node.js', 'PostgreSQL'],
   },
   {
-    ball: 4,
+    ball: 5,
     short: 'Tetra Tech',
     company: 'Tetra Tech',
     role: 'Software Engineer and Business Analyst Intern',
@@ -160,7 +173,7 @@ export const roles: Role[] = [
     stack: ['React', 'C#', 'ASP.NET', 'Storybook', 'Power BI'],
   },
   {
-    ball: 5,
+    ball: 6,
     short: 'InsightAI',
     company: 'InsightAI',
     role: 'Software Engineer Intern',
