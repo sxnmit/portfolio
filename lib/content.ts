@@ -99,7 +99,7 @@ export const roles: Role[] = [
     ball: 1,
     short: 'Presto',
     company: 'Presto',
-    role: 'AI Engineering Intern',
+    role: 'AI Engineer Intern',
     from: 'Jan 2027',
     points: [
       'Joining the team building the voice AI that takes real-time drive-thru orders for major restaurant brands.',
