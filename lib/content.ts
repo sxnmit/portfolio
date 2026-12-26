@@ -34,7 +34,7 @@ export const projects: Project[] = [
     name: 'Runout',
     what: 'One app for pool halls and players',
     year: '2026',
-    body: "Still being built. Venues get tournaments, leagues, rankings, a POS, memberships and staff tools in one place. Players get a way to find a game, manage memberships and practice with drills, with computer vision stroke analysis later. The tournament side is already live and has run local events with $1000+ in prizes.",
+    body: "Runout has powered local pool tournaments with $1,000+ in prizes. Directors can manage matches from a phone, even offline, and players can follow live scores online. I'm adding tools for pool halls to track table time, manage tabs and see daily revenue.",
     stack: ['Next.js', 'TypeScript', 'Supabase', 'Expo', 'Turborepo'],
     live: 'https://runout-mocha.vercel.app',
     code: 'https://github.com/sxnmit/runout',
@@ -47,16 +47,6 @@ export const projects: Project[] = [
     body: "A Telegram assistant that manages my Todoist tasks through a LangGraph agent on the Claude API. A nightly LLM judge grades its replies, and a weekly reviewer proposes fixes for me to approve.",
     stack: ['Python', 'LangGraph', 'Claude API', 'SQLite', 'Docker'],
     code: 'https://github.com/sxnmit/nexus',
-  },
-  {
-    slug: 'chalk',
-    name: 'Chalk',
-    what: 'Pool hall management SaaS',
-    year: '2026',
-    body: "A multi-tenant app for running a pool hall: live table timers, automatic revenue and an owner dashboard with peak-hour breakdowns. Built tablet-first for use on the floor.",
-    stack: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL'],
-    live: 'https://chalk-psi.vercel.app',
-    code: 'https://github.com/sxnmit/chalk',
   },
   {
     slug: 'the-vault',
@@ -191,7 +181,7 @@ export const roles: Role[] = [
 export const about = {
   paragraphs: [
     "I'm in my fourth year of Honours Computer Science at McMaster, graduating in April 2028. Across five roles I've been the engineer, the product manager and the business analyst. That means I can take a problem from the first stakeholder conversation, through the requirements, to the shipped feature.",
-    "Away from work I play pool, mostly in local tournaments. That's where Chalk and Runout came from.",
+    "Away from work I play pool, mostly in local tournaments. That's where the idea for Runout came from.",
   ],
   facts: [
     { value: '3.9', label: 'GPA out of 4.0' },

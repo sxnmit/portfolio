@@ -456,7 +456,7 @@ export function ExperienceTable() {
         })}
       </div>
 
-      <article key={role.ball} aria-live="polite" className="swap mt-5 min-h-[17rem] sm:min-h-[14.5rem]">
+      <article key={role.ball} aria-live="polite" className="swap mt-5">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6">
           <h3 className="heading text-2xl sm:text-3xl">{role.company}</h3>
           <p className="tabular-nums text-slate">

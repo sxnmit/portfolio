@@ -96,7 +96,7 @@ export default function Home() {
             <h2 className="heading text-3xl sm:text-4xl">Things I&apos;ve built</h2>
             <div className="mt-8 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
               {projects.map((p) => (
-                <article key={p.slug} id={p.slug} className="reveal border-t-2 border-ink pt-4">
+                <article key={p.slug} id={p.slug} className="reveal border-t-2 border-ink pt-4 sm:first:col-span-2">
                   <h3 className="heading text-2xl">{p.name}</h3>
                   <p className="mt-0.5 text-[0.95rem] text-slate">{p.what}</p>
                   <p className="mt-3 text-[0.98rem] leading-snug">{p.body}</p>
