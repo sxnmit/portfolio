@@ -28,13 +28,15 @@ const POCKETS = [
   { x: W, y: H, r: 44 },
 ]
 
-// Five balls racked as a plus sign, lowest number nearest the cue ball.
+// Six balls racked as a triangle, lowest number nearest the cue ball.
+// Columns are 0.87 of a ball apart (sin 60) so the rack sits tight.
 const RACK = [
   [0, 0],
-  [1, -1],
-  [1, 0],
-  [1, 1],
-  [2, 0],
+  [0.87, -0.5],
+  [0.87, 0.5],
+  [1.74, -1],
+  [1.74, 0],
+  [1.74, 1],
 ]
 
 const byBall = new Map(roles.map((r) => [r.ball as number, r]))
@@ -134,7 +136,7 @@ export function ExperienceTable() {
         // During the rack-up, balls pop in one after another.
         const grow =
           introAt === null ? 1 : easeOutBack(clamp01((now - introAt - b.n * 110) / 420))
-        if (now < (introAt ?? 0) + b.n * 110) continue
+        if (introAt !== null && now < introAt + b.n * 110) continue
         const r = R * grow
         ctx.fillStyle = 'rgba(8,20,40,0.28)'
         ctx.beginPath()
@@ -397,7 +399,7 @@ export function ExperienceTable() {
       <canvas
         ref={canvasRef}
         role="img"
-        aria-label="A pool table with a cue ball and five numbered balls, one for each place I have worked. Click the table or use the Shoot button to play."
+        aria-label="A pool table with a cue ball and six numbered balls, one for each place I have worked or am about to. Click the table or use the Shoot button to play."
         className="block w-full cursor-crosshair touch-manipulation select-none"
         style={{ aspectRatio: `${W + RAIL * 2} / ${H + RAIL * 2}` }}
       />
@@ -407,7 +409,7 @@ export function ExperienceTable() {
       <div className="mt-3 text-[0.9rem]">
         <p aria-live="polite" className="min-h-[3em] leading-[1.5] text-slate sm:min-h-[1.5em]">
           {cleared
-            ? 'Table cleared. That is all five.'
+            ? 'Table cleared. That is all six.'
             : note === 'sunk' && lastSunk
               ? `You sank the ${lastSunk.ball}. That one is ${lastSunk.company}.`
               : note === 'scratch'
@@ -454,22 +456,24 @@ export function ExperienceTable() {
         })}
       </div>
 
-      <article key={role.ball} aria-live="polite" className="swap mt-5 min-h-[17rem] sm:min-h-[14.5rem]">
+      <article key={role.ball} aria-live="polite" className="swap mt-5">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6">
           <h3 className="heading text-2xl sm:text-3xl">{role.company}</h3>
           <p className="tabular-nums text-slate">
-            {role.from} to {role.to}
+            {role.to ? `${role.from} to ${role.to}` : `Starting ${role.from}`}
           </p>
         </div>
         <p className="mt-1 font-semibold">
-          {role.role}, {role.place}
+          {role.place ? `${role.role}, ${role.place}` : role.role}
         </p>
         <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[0.98rem] leading-snug marker:text-felt">
           {role.points.map((point) => (
             <li key={point}>{point}</li>
           ))}
         </ul>
-        <p className="mt-3 text-[0.9rem] text-slate">{role.stack.join(', ')}</p>
+        {role.stack.length > 0 && (
+          <p className="mt-3 text-[0.9rem] text-slate">{role.stack.join(', ')}</p>
+        )}
       </article>
     </div>
   )
